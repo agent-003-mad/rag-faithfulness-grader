@@ -26,7 +26,7 @@ Built for the Adaptive Intelligence Challenge (HackCulture / Adaption).
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 import torch
 
-name = "<hf-user>/rag-faithfulness-grader"
+name = "agentMAD03/rag-faithfulness-grader"
 tok = AutoTokenizer.from_pretrained(name)
 model = AutoModelForSequenceClassification.from_pretrained(name).eval()
 
@@ -51,12 +51,16 @@ claims. See the linked Kaggle dataset.
 
 ## Metrics
 
-Stratified 20% hold-out — fill in from your final training run:
+Stratified 20% hold-out (480 synthetic examples, 4 epochs):
 
 | Metric | Score |
 |--------|-------|
-| Accuracy | _0.xx_ |
-| Macro F1 | _0.xx_ |
+| Accuracy | 1.00 |
+| Macro F1 | 1.00 |
+
+Qualitative: `P(faithful)=0.992` for a supported answer vs `0.002` for an
+unsupported one on unseen phrasing. The clean 1.00 reflects a well-separated
+synthetic benchmark (not real-world difficulty) — see Limitations.
 
 ## Limitations
 

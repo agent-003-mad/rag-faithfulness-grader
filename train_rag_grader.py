@@ -117,7 +117,7 @@ def main():
         args=targs,
         train_dataset=train_ds,
         eval_dataset=eval_ds,
-        tokenizer=tok,
+        processing_class=tok,
         data_collator=DataCollatorWithPadding(tok),
         compute_metrics=metrics,
     )

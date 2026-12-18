@@ -34,13 +34,13 @@ to end: **synthesize the data, train the model, release it.**
 pip install -r requirements.txt
 python3 build_dataset.py --n 2400 --out dataset.jsonl
 python3 train_rag_grader.py --data dataset.jsonl --epochs 4 \
-    --push_to <hf-user>/rag-faithfulness-grader   # set HF_TOKEN first
+    --push_to agentMAD03/rag-faithfulness-grader   # set HF_TOKEN first
 ```
 
 Inference:
 
 ```bash
-python3 infer.py --model <hf-user>/rag-faithfulness-grader \
+python3 infer.py --model agentMAD03/rag-faithfulness-grader \
   --question "In which year was Nimbus Cloud founded?" \
   --context  "Nimbus Cloud was founded in 2011." \
   --answer   "It was founded in 2011."
@@ -58,13 +58,30 @@ python3 infer.py --model <hf-user>/rag-faithfulness-grader \
 
 ## Results
 
-Reported on a stratified 20% hold-out (`accuracy`, macro `F1`) — see the Kaggle
-notebook output and the model card for the exact numbers from the final run.
+Stratified 20% hold-out (480 examples) after 4 epochs:
+
+| Metric | Score |
+|--------|-------|
+| Accuracy | 1.00 |
+| Macro F1 | 1.00 |
+
+Qualitative check (unseen phrasing):
+
+```
+Q: In which year was Nimbus Cloud founded?  Context: "...founded in 2011."
+  answer "It was founded in 2011."                      -> P(faithful) = 0.992  FAITHFUL
+  answer "It was founded in 2016 and won three awards." -> P(faithful) = 0.002  HALLUCINATED
+```
+
+Note: the hold-out is drawn from the same synthetic generator, so the clean
+1.00 reflects a well-separated synthetic benchmark, not real-world difficulty
+(see Limitations). The model clearly learns to separate supported from
+unsupported answers.
 
 ## Links
 
-- Model (Hugging Face): _add after push_
-- Dataset + notebook (Kaggle): _add after publish_
+- Model (Hugging Face): https://huggingface.co/agentMAD03/rag-faithfulness-grader
+- Dataset + notebook (Kaggle): https://www.kaggle.com/code/ashrafdoulakhan/rag-faithfulness-grader
 
 ## Limitations
 
